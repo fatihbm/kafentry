@@ -1,0 +1,58 @@
+services:
+  broker:
+    build:
+      context: ..
+      dockerfile: testing/Dockerfile.broker
+      args:
+        CP_TAG: ${CP_TAG:-7.8.0}
+    image: local-cp-kafka:${CP_TAG:-7.8.0}
+    hostname: broker
+    container_name: broker
+    user: "0:0"
+    ports:
+      - "9093:9093"
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@broker:29092"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:SSL"
+      KAFKA_LISTENERS: "INTERNAL://0.0.0.0:29093,EXTERNAL://0.0.0.0:9093,CONTROLLER://0.0.0.0:29092"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://broker:29093,EXTERNAL://host.containers.internal:9093"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+      KAFKA_LOG_DIRS: "/tmp/kraft-combined-logs"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLED: "true"
+      KAFKA_SSL_CLIENT_AUTH: "none"
+      KAFKA_SSL_KEYSTORE_LOCATION: "/etc/kafka/secrets/broker.keystore.jks"
+      KAFKA_SSL_KEYSTORE_PASSWORD: "changeit"
+      KAFKA_SSL_KEY_PASSWORD: "changeit"
+      KAFKA_SSL_TRUSTSTORE_LOCATION: "/etc/kafka/secrets/broker.truststore.jks"
+      KAFKA_SSL_TRUSTSTORE_PASSWORD: "changeit"
+
+  bootstrap:
+    build:
+      context: ..
+      dockerfile: testing/Dockerfile.bootstrap
+    image: local-kafentry:latest
+    hostname: bootstrap
+    container_name: bootstrap
+    user: "0:0"
+    depends_on:
+      - broker
+    ports:
+      - "19092:9092"
+      - "18080:8080"
+
+  client:
+    image: confluentinc/cp-kafka:${CP_TAG:-7.8.0}
+    hostname: client
+    container_name: client
+    user: "0:0"
+    depends_on:
+      - bootstrap
+    entrypoint: ["/bin/sh", "-c", "sleep infinity"]

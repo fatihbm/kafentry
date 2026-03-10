@@ -1,0 +1,35 @@
+{
+  "cluster": {
+    "name": "local-cp-78",
+    "seedBrokers": [
+      {
+        "host": "broker",
+        "port": 9093
+      }
+    ],
+    "refreshIntervalMs": 10000,
+    "connectTimeoutMs": 5000,
+    "requestTimeoutMs": 5000,
+    "tls": {
+      "caFile": "/app/certs/ca/ca.pem",
+      "rejectUnauthorized": true,
+      "servername": "broker"
+    }
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 9092,
+    "tls": {
+      "certFile": "/app/certs/bootstrap/bootstrap.pem",
+      "keyFile": "/app/certs/bootstrap/bootstrap-key.pem",
+      "caFile": "/app/certs/ca/ca.pem",
+      "requestCert": false,
+      "rejectUnauthorized": false
+    }
+  },
+  "metrics": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "path": "/metrics"
+  }
+}

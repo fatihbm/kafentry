@@ -1,0 +1,4 @@
+ARG CP_TAG=7.8.0
+FROM confluentinc/cp-kafka:${CP_TAG}
+
+COPY testing/certs /etc/kafka/secrets

@@ -1,0 +1,42 @@
+{
+  "cluster": {
+    "name": "eu-prod-1",
+    "seedBrokers": [
+      {
+        "host": "b1.eu-prod-1.example.com",
+        "port": 9093
+      },
+      {
+        "host": "b2.eu-prod-1.example.com",
+        "port": 9093
+      },
+      {
+        "host": "b3.eu-prod-1.example.com",
+        "port": 9093
+      }
+    ],
+    "refreshIntervalMs": 30000,
+    "connectTimeoutMs": 5000,
+    "requestTimeoutMs": 5000,
+    "tls": {
+      "caFile": "./certs/upstream-ca.pem",
+      "certFile": "./certs/upstream-client.pem",
+      "keyFile": "./certs/upstream-client.key",
+      "rejectUnauthorized": true,
+      "servername": "b1.eu-prod-1.example.com"
+    }
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 9092,
+    "tls": {
+      "certFile": "./certs/bootstrap-server.pem",
+      "keyFile": "./certs/bootstrap-server.key"
+    }
+  },
+  "metrics": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "path": "/metrics"
+  }
+}

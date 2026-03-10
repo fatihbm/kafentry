@@ -1,0 +1,25 @@
+FROM golang:1.23-alpine AS build
+
+WORKDIR /src
+
+COPY go.mod ./
+RUN go mod download
+COPY main.go ./
+COPY config ./config
+COPY kafka ./kafka
+COPY metrics ./metrics
+COPY server ./server
+RUN go mod tidy
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o /out/kafentry .
+
+FROM alpine:3.20
+
+WORKDIR /app
+
+COPY --from=build /out/kafentry /app/kafentry
+COPY testing/bootstrap-config.json /app/config/bootstrap-config.json
+COPY testing/certs /app/certs
+
+ENV CONFIG_PATH=/app/config/bootstrap-config.json
+
+CMD ["/app/kafentry"]
