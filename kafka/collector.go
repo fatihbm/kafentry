@@ -196,7 +196,9 @@ func (c *MetadataCollector) readResponsePayload(
 		return nil, err
 	}
 	if c.metrics != nil {
-		c.metrics.ObserveUpstreamRoundtrip(brokerAddr(broker), DecodeRequestHeader(frame[4:]).APIKey, time.Since(start))
+		if header, err := DecodeRequestHeader(frame[4:]); err == nil {
+			c.metrics.ObserveUpstreamRoundtrip(brokerAddr(broker), header.APIKey, time.Since(start))
+		}
 	}
 	return payload, nil
 }
