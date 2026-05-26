@@ -44,12 +44,15 @@ type MetadataResponse struct {
 	ControllerID  int32
 }
 
-func DecodeRequestHeader(payload []byte) RequestHeader {
+func DecodeRequestHeader(payload []byte) (RequestHeader, error) {
+	if len(payload) < 8 {
+		return RequestHeader{}, fmt.Errorf("payload too short to decode header, got %d bytes", len(payload))
+	}
 	return RequestHeader{
 		APIKey:        int16(binary.BigEndian.Uint16(payload[0:2])),
 		APIVersion:    int16(binary.BigEndian.Uint16(payload[2:4])),
 		CorrelationID: int32(binary.BigEndian.Uint32(payload[4:8])),
-	}
+	}, nil
 }
 
 func EncodeFrame(payload []byte) []byte {

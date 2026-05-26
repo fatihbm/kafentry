@@ -104,7 +104,12 @@ func (s *Server) handleConn(conn net.Conn) {
 			s.metrics.ObserveClientBytesIn(len(payload) + 4)
 		}
 
-		header := kafka.DecodeRequestHeader(payload)
+		header, err := kafka.DecodeRequestHeader(payload)
+		if err != nil {
+			s.logger.Warn("invalid client request frame", "peer", peer, "error", err)
+			return
+		}
+
 		if header.APIKey != kafka.APIKeyMetadata && header.APIKey != 10 && header.APIKey != 18 {
 			s.logger.Info("relaying non-bootstrap api request",
 				"peer", peer,

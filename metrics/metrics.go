@@ -23,23 +23,23 @@ type Reporter struct {
 	registry *prometheus.Registry
 	server   *http.Server
 
-	clientConnectionsTotal   prometheus.Counter
-	clientConnectionsActive  prometheus.Gauge
-	requestsTotal            *prometheus.CounterVec
-	responsesTotal           *prometheus.CounterVec
-	bytesInTotal             prometheus.Counter
-	bytesOutTotal            prometheus.Counter
-	requestDuration          *prometheus.HistogramVec
-	upstreamRoundtrip        *prometheus.HistogramVec
-	tlsHandshakeDuration     prometheus.Histogram
-	metadataRefreshTotal     *prometheus.CounterVec
-	metadataRefreshDuration  prometheus.Histogram
-	metadataAgeSeconds       prometheus.Gauge
+	clientConnectionsTotal    prometheus.Counter
+	clientConnectionsActive   prometheus.Gauge
+	requestsTotal             *prometheus.CounterVec
+	responsesTotal            *prometheus.CounterVec
+	bytesInTotal              prometheus.Counter
+	bytesOutTotal             prometheus.Counter
+	requestDuration           *prometheus.HistogramVec
+	upstreamRoundtrip         *prometheus.HistogramVec
+	tlsHandshakeDuration      prometheus.Histogram
+	metadataRefreshTotal      *prometheus.CounterVec
+	metadataRefreshDuration   prometheus.Histogram
+	metadataAgeSeconds        prometheus.Gauge
 	upstreamBrokersDiscovered prometheus.Gauge
-	upstreamTopicsDiscovered prometheus.Gauge
-	upstreamRequestsTotal    *prometheus.CounterVec
-	upstreamFailuresTotal    *prometheus.CounterVec
-	configSeedBrokers        prometheus.Gauge
+	upstreamTopicsDiscovered  prometheus.Gauge
+	upstreamRequestsTotal     *prometheus.CounterVec
+	upstreamFailuresTotal     *prometheus.CounterVec
+	configSeedBrokers         prometheus.Gauge
 }
 
 func NewReporter(cfg config.Metrics, cluster config.Cluster, logger *slog.Logger) *Reporter {
